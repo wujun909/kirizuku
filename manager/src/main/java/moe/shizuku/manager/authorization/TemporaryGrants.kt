@@ -9,7 +9,7 @@ import moe.shizuku.manager.receiver.TemporaryGrantReceiver
 import moe.shizuku.manager.utils.pendingBroadcast
 import rikka.shizuku.Shizuku
 
-/** How long a grant the user just gave should last; [PERMANENT] is the grant as it always was. */
+/** How long a grant the user just gave should last; [PERMANENT] keeps the grant until revoked. */
 enum class TemporaryGrantDuration(val durationMs: Long?) {
     TEN_MINUTES(10 * 60 * 1000L),
     ONE_HOUR(60 * 60 * 1000L),
