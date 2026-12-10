@@ -849,6 +849,7 @@ private fun temporaryRemainingLabel(state: AppsState, uid: Int, permanentGranted
 private fun GrantDurationDialog(state: AppsState, pi: PackageInfo) {
     val options =
         listOf(
+            TemporaryGrantDuration.ONE_MINUTE to R.string.grant_duration_1_minute,
             TemporaryGrantDuration.TEN_MINUTES to R.string.grant_duration_10_minutes,
             TemporaryGrantDuration.ONE_HOUR to R.string.grant_duration_1_hour,
             TemporaryGrantDuration.ONE_DAY to R.string.grant_duration_1_day,

@@ -11,6 +11,7 @@ import rikka.shizuku.Shizuku
 
 /** How long a grant the user just gave should last; [PERMANENT] keeps the grant until revoked. */
 enum class TemporaryGrantDuration(val durationMs: Long?) {
+    ONE_MINUTE(60 * 1000L),
     TEN_MINUTES(10 * 60 * 1000L),
     ONE_HOUR(60 * 60 * 1000L),
     ONE_DAY(24 * 60 * 60 * 1000L),
