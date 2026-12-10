@@ -114,22 +114,24 @@ object TemporaryGrants {
         val manager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
         val pending = context.pendingBroadcast(REQUEST_CODE, Intent(context, TemporaryGrantReceiver::class.java))
         val at = nextExpiry(expiries(context))
-        // An expiry already past is the server-start sweep's job; arming an alarm in the past would fire it
-        // at once, and again after every sweep that could not revoke for want of a server.
-        if (at == null || at <= System.currentTimeMillis()) {
+        if (at == null) {
             manager.cancel(pending)
             return
         }
+        // An expiry already past could not be revoked yet (server down, or the binder had not reached this
+        // process when the alarm fired). Retry in a minute instead of dropping the alarm, or the grant would
+        // outlive its time until the next server start.
+        val fireAt = if (at <= System.currentTimeMillis()) System.currentTimeMillis() + 60_000L else at
         try {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || manager.canScheduleExactAlarms()) {
-                manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+                manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, fireAt, pending)
             } else {
-                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, fireAt, pending)
             }
         } catch (e: SecurityException) {
             // Exact-alarm access can be withdrawn between the check and the call; the inexact alarm still lands.
             try {
-                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, fireAt, pending)
             } catch (_: SecurityException) {
                 // Nothing else can schedule the alarm; the expiry record stays for the next sweep.
             }

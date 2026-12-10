@@ -162,7 +162,11 @@ private class AppsState(
                 if (uids.isEmpty()) emptyMap() else AuthorizationManager.getClientProcesses(uids).groupBy { it.uid }
             }
         expandedProcessUid = null
-        temporaryExpiries = withContext(Dispatchers.IO) { TemporaryGrants.expiries(context) }
+        temporaryExpiries =
+            withContext(Dispatchers.IO) {
+                TemporaryGrants.sweepExpired(context)
+                TemporaryGrants.expiries(context)
+            }
         loadedFor = running to version
         loading = false
         refreshing = false
