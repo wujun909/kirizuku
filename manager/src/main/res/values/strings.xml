@@ -101,6 +101,8 @@
     <string name="apps_sort_keep_in_place">Keep apps in place</string>
     <string name="apps_process_pid">PID %1$d</string>
     <string name="apps_status_one_time">One-time</string>
+    <string name="apps_status_temporary_minutes" tools:ignore="PluralsCandidate">%1$d min left</string>
+    <string name="apps_status_temporary_hours" tools:ignore="PluralsCandidate">%1$d h left</string>
     <string name="apps_process_stop">Stop process</string>
     <string name="apps_process_stop_title">Stop process?</string>
     <string name="apps_process_stop_message" tools:ignore="PluralsCandidate">Stop PID %1$d for %2$s? The app may start it again.</string>
@@ -893,6 +895,11 @@
     <string name="permission_warning_template"><![CDATA[Allow <b>%1$s</b> to %2$s?]]></string>
     <string name="grant_dialog_button_allow_always">Always allow</string>
     <string name="grant_dialog_button_allow_once">Allow once</string>
+    <string name="grant_dialog_button_allow_duration">Allow…</string>
+    <string name="grant_duration_title">How long should this grant last?</string>
+    <string name="grant_duration_10_minutes">Allow for 10 minutes</string>
+    <string name="grant_duration_1_hour">Allow for 1 hour</string>
+    <string name="grant_duration_1_day">Allow for 1 day</string>
     <string name="grant_auth_title">Confirm it’s you</string>
     <string name="grant_auth_subtitle">Authenticate to grant access to Shizuku.</string>
     <string name="grant_auth_unavailable">Set up a screen lock or biometrics to confirm grants.</string>

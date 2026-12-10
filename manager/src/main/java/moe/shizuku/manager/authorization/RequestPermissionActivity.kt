@@ -124,14 +124,7 @@ class RequestPermissionActivity : AppActivity() {
 
         val binding =
             ConfirmationDialogBinding.inflate(layoutInflater).apply {
-                button1.setOnClickListener {
-                    lifecycleScope.launch {
-                        if (GrantAuthenticator.authenticate(this@RequestPermissionActivity)) {
-                            setResult(uid, pid, requestCode, allowed = true, onetime = false)
-                            dialog.dismiss()
-                        }
-                    }
-                }
+                button1.setOnClickListener { showDurationPicker(uid, pid, requestCode) }
                 button2.setOnClickListener {
                     // This grant lasts only as long as the requesting process, but it still lets
                     // another app borrow the shell, so it asks for the same confirmation as a
@@ -165,6 +158,33 @@ class RequestPermissionActivity : AppActivity() {
                 .create()
         dialog.setCanceledOnTouchOutside(false)
         dialog.show()
+    }
+
+    /**
+     * A stored grant with a chosen lifetime: the server is told "permanent" either way, and a timed choice is
+     * recorded here so this app revokes it when the time runs out. Cancelling the picker returns to the request.
+     */
+    private fun showDurationPicker(uid: Int, pid: Int, requestCode: Int) {
+        val durations =
+            listOf(
+                TemporaryGrantDuration.TEN_MINUTES to R.string.grant_duration_10_minutes,
+                TemporaryGrantDuration.ONE_HOUR to R.string.grant_duration_1_hour,
+                TemporaryGrantDuration.ONE_DAY to R.string.grant_duration_1_day,
+                TemporaryGrantDuration.PERMANENT to R.string.grant_dialog_button_allow_always,
+            )
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.grant_duration_title)
+            .setItems(durations.map { getString(it.second) }.toTypedArray()) { _, which ->
+                lifecycleScope.launch {
+                    if (GrantAuthenticator.authenticate(this@RequestPermissionActivity)) {
+                        TemporaryGrants.record(this@RequestPermissionActivity, uid, durations[which].first)
+                        setResult(uid, pid, requestCode, allowed = true, onetime = false)
+                        dialog.dismiss()
+                    }
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     // Reads another app's resources, which a broken APK can fail in any way; its package name will do.

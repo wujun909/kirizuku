@@ -717,6 +717,13 @@
             android:enabled="true"
             android:exported="false" />
 
+        <!-- A temporary grant running out: the alarm is held by the platform, so it arrives even when this
+             app's process has been killed. Not exported - only this app's own PendingIntent fires it. -->
+        <receiver
+            android:name=".receiver.TemporaryGrantReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
         <receiver android:name=".receiver.NotifAttemptReceiver" />
         <receiver android:name=".receiver.NotifCancelReceiver" />
         <receiver android:name=".receiver.NotifRestoreReceiver" />
