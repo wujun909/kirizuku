@@ -1298,7 +1298,7 @@ Shizuku 会打开无线调试界面，打开系统的“与设备配对”对话
     <string name="health_check_wireless_off_required">无线调试已关闭。请开启它；如果 Android 要求，请重新配对。</string>
     <string name="health_check_wireless_off_not_required">无线调试已关闭。当前选择的启动方式不需要它。</string>
     <string name="health_check_write_secure_granted">已授予。kirizuku 可以修改它需要的调试开关。</string>
-    <string name="health_check_write_secure_missing">未授予。Loopback 和自动恢复可能无法重新开启无线调试。</string>
+    <string name="health_check_write_secure_missing">未授予。Loopback 和自动恢复可能无法重新开启无线调试。OPPO / 一加 / realme 请在开发者选项中开启“禁用权限监控”，然后重启服务。</string>
     <string name="health_check_battery_unrestricted">kirizuku 已关闭电池优化。</string>
     <string name="health_check_battery_optimized">电池优化可能停止看门狗或延迟恢复。</string>
     <string name="health_check_background_title">后台限制</string>
