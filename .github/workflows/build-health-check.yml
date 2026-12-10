@@ -1,0 +1,39 @@
+name: Build health-check test APK
+
+on:
+  push:
+    branches:
+      - feature/health-check
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Run unit tests and build debug APK
+        run: >-
+          nix develop --command
+          gradle :manager:testDebugUnitTest :manager:assembleDebug
+          --max-workers=2 --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: kirizuku-health-check-debug
+          path: manager/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
