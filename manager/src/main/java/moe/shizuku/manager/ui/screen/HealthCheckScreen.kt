@@ -34,7 +34,7 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.DeveloperMode
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.MonitorHeart
-import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.outlined.PowerSettingsNew
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.RocketLaunch
@@ -498,7 +498,7 @@ private fun healthItems(
 
     items +=
         HealthItem(
-            icon = Icons.Outlined.Notifications,
+            icon = Icons.Rounded.Notifications,
             title = R.string.permissions_notifications,
             summary =
                 if (snapshot.notificationsAllowed) R.string.health_check_notifications_allowed
