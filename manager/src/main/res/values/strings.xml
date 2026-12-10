@@ -1358,7 +1358,7 @@
     <string name="health_check_wireless_off_required">Wireless debugging is off. Turn it on, or pair again if Android asks.</string>
     <string name="health_check_wireless_off_not_required">Wireless debugging is off. It is not needed for the selected start method.</string>
     <string name="health_check_write_secure_granted">Granted. kirizuku can change the debugging switches it needs.</string>
-    <string name="health_check_write_secure_missing">Not granted. Loopback and automatic recovery may not be able to turn wireless debugging back on. On OPPO, OnePlus, and realme, enable “Disable permission monitoring” in Developer options, then restart the service.</string>
+    <string name="health_check_write_secure_missing">Not granted. Loopback and automatic recovery may not be able to turn wireless debugging back on. On OPPO, OnePlus, and realme, enable “Disable permission monitoring” in Developer options; on Xiaomi, Redmi, and POCO, enable “USB debugging (Security settings)”. Then restart the service.</string>
     <string name="health_check_battery_unrestricted">Battery optimization is off for kirizuku.</string>
     <string name="health_check_battery_optimized">Battery optimization may stop the watchdog or delay recovery.</string>
     <string name="health_check_background_title">Background restriction</string>
