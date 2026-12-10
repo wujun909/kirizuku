@@ -276,6 +276,8 @@ fun AppStatusChips(
     modifier: Modifier = Modifier,
     removed: Boolean = false,
     oneTime: Boolean = false,
+    // A temporary grant's remaining time, already worded; null when the grant is not temporary.
+    temporaryLabel: String? = null,
 ) {
     val chips = appStatusChips(pi, hidden, removed, oneTime)
 
@@ -286,6 +288,9 @@ fun AppStatusChips(
     ) {
         chips.forEach { (label, emphasis) ->
             StatusChip(stringResource(label), emphasis = emphasis)
+        }
+        if (temporaryLabel != null) {
+            StatusChip(temporaryLabel, emphasis = ChipEmphasis.SOFT)
         }
     }
 }

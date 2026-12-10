@@ -9,6 +9,7 @@ import moe.shizuku.manager.log.AppEvent
 import moe.shizuku.manager.log.Crash
 import moe.shizuku.manager.log.ErrorClass
 import moe.shizuku.manager.log.Log
+import moe.shizuku.manager.authorization.TemporaryGrants
 import moe.shizuku.manager.manage.Activities
 import moe.shizuku.manager.receiver.UserUnlockedStarter
 import moe.shizuku.manager.receiver.WatchdogAlarmReceiver
@@ -65,6 +66,9 @@ class ShizukuApplication : Application() {
         // would lose the backstop until its next reboot, which is exactly the kind of window the
         // backstop exists to close. Safe to call when the watchdog is off - it checks.
         WatchdogAlarmReceiver.schedule(context)
+        // The same for a temporary grant's expiry alarm: an update drops it, and the grant would outlive
+        // the time the user gave it. An expiry already past is revoked by the sweep when the server is up.
+        TemporaryGrants.scheduleNext(context)
 
         // The background update check looks for a release and offers it in a notification.
         // WorkManager needs the unlock, so a process that woke earlier leaves it to the next
