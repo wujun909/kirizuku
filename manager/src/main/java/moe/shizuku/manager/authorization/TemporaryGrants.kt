@@ -128,7 +128,11 @@ object TemporaryGrants {
             }
         } catch (e: SecurityException) {
             // Exact-alarm access can be withdrawn between the check and the call; the inexact alarm still lands.
-            runCatching { manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending) }
+            try {
+                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+            } catch (_: SecurityException) {
+                // Nothing else can schedule the alarm; the expiry record stays for the next sweep.
+            }
         }
     }
 }
