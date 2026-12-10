@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import moe.shizuku.manager.Helps
@@ -374,6 +375,13 @@ fun AppsScreen(
         if (active || warmUp) state.load()
     }
     LaunchedEffect(state.all, state.version, active, warmUp) { state.deriveGranted(enabled = active || warmUp) }
+    // A temporary grant can expire while this list is on screen; re-read once it does.
+    LaunchedEffect(state.temporaryExpiries, active) {
+        if (!active) return@LaunchedEffect
+        val nearest = state.temporaryExpiries.values.minOrNull() ?: return@LaunchedEffect
+        delay((nearest - System.currentTimeMillis()).coerceAtLeast(0L) + 1000L)
+        state.refresh()
+    }
 
     val oneTimeNames =
         remember(state.all, state.clientProcessesByUid, state.permanentGrantedNames) {
